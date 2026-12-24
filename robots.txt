@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hasona41.github.io/hassan-math/sitemap.xml
