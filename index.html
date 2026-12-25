@@ -39,6 +39,12 @@ h2{font-size:28px;font-weight:800;color:var(--navy)}
 .hero h1{font-size:44px;font-weight:800}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero p{font-size:18px;color:#cfd8ea;margin:16px 0 28px;max-width:520px}
+.hero .lead{font-size:17px;font-weight:600;color:#e8eef9;margin:18px 0 12px;max-width:640px;line-height:1.7;text-align:right}
+.hero .pts{list-style:none;margin:0 0 26px;padding:0;max-width:660px;display:grid;gap:7px}
+.hero .pts li{position:relative;padding-inline-start:20px;font-size:16px;line-height:1.65;color:#c6d2e8;text-align:right}
+.hero .pts li::before{content:"";position:absolute;inset-inline-start:2px;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--gold);opacity:.9}
+.hero .pts b{color:#fff;font-weight:700}
+.hero .en{font-size:14px;line-height:1.6;color:#8ea1c6;margin:20px 0 0;max-width:520px;direction:ltr;text-align:left}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .card-h{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:26px;backdrop-filter:blur(6px)}
 .card-h .row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -102,7 +108,7 @@ footer{background:#0b1630;color:#9fb0d0;text-align:center;padding:28px 20px;font
 .float{position:fixed;bottom:18px;left:18px;z-index:9;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 @media(max-width:760px){
  .ab{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px}.ph{width:200px;height:200px}.ab .abt{text-align:right}
- .hero{padding:48px 0 56px}.hero .grid{grid-template-columns:1fr}.hero h1{font-size:28px}
+ .hero{padding:40px 0 52px}.hero .grid{grid-template-columns:1fr}.hero h1{font-size:28px}.hero .lead{font-size:17px;margin:16px 0 10px}.hero .pts li{font-size:15px}.hero .pts{margin-bottom:22px}.hero .cta{gap:10px}
  .plans,.rv{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat b{font-size:28px}.opts{grid-template-columns:1fr 1fr}.quiz{padding:22px}.q{font-size:20px}
  .rv .slot{aspect-ratio:auto;min-height:160px}h2{font-size:24px}section{padding:44px 0}
 }
@@ -118,6 +124,8 @@ footer{background:#0b1630;color:#9fb0d0;text-align:center;padding:28px 20px;font
 .hero .grid>div:first-child>*:nth-child(2){animation-delay:.12s}
 .hero .grid>div:first-child>*:nth-child(3){animation-delay:.24s}
 .hero .grid>div:first-child>*:nth-child(4){animation-delay:.36s}
+.hero .grid>div:first-child>*:nth-child(5){animation-delay:.48s}
+.hero .grid>div:first-child>*:nth-child(6){animation-delay:.6s}
 .card-h{animation:fup .9s .3s both,flo2 6s 1.2s ease-in-out infinite}
 .hero .cta .gold{animation:glow 2.4s 1.5s infinite}
 .fs{position:absolute;font-weight:800;color:rgba(255,255,255,.07);pointer-events:none;animation:flo 8s ease-in-out infinite;user-select:none}
@@ -228,6 +236,10 @@ html:not([data-theme=dark]) .hero{background:radial-gradient(1000px 420px at 85%
 html:not([data-theme=dark]) .hero h1{color:#10213f}
 html:not([data-theme=dark]) .hero h1 em{color:#b36b00}
 html:not([data-theme=dark]) .hero p{color:#3b4a66}
+html:not([data-theme=dark]) .hero .lead{color:#16233d}
+html:not([data-theme=dark]) .hero .pts li{color:#3b4a66}
+html:not([data-theme=dark]) .hero .pts b{color:#10213f}
+html:not([data-theme=dark]) .hero .en{color:#5f6f8c}
 html:not([data-theme=dark]) .hero .tag{background:#fff3d6;color:#8a5200;border-color:#e8c37a}
 html:not([data-theme=dark]) .hero .btn.ghost{color:#10213f;border-color:#10213f66}
 html:not([data-theme=dark]) .card-h{background:#fff;border-color:#e1d8c3;box-shadow:0 10px 30px rgba(16,33,63,.08)}
@@ -257,9 +269,14 @@ b.textContent=h.getAttribute("data-theme")==="light"?"\u263E":"\u2600";b.onclick
   <div>
    <span class="tag">حصص ماث فردية أونلاين · خبرة 5 سنوات</span>
    <h1>مدرس ماث أونلاين<br>للمنهج <em>الأمريكي</em> والسعودي والإماراتي</h1>
-   <p>أنا م/ حسن التميمي. دروس ماث أونلاين فردية من الصف الخامس إلى الثاني عشر لطلاب السعودية والإمارات والخليج: المنهج الأمريكي، والسعودي، والإماراتي (ريفيل، عام، ومتقدم). ابدأ باختبار قصير تعرف منه مستوى ابنك في 10 دقائق مجانًا، وبعده احجز حصة تجريبية.</p>
-   <p class="en" dir="ltr" style="font-size:15px;color:#9fb0cf;margin:-14px 0 26px">Online math tutor for the American, Saudi and UAE curricula, grades 5 to 12, in Arabic and English.</p>
+   <p class="lead">أنا م/ حسن التميمي، مدرس ماث أونلاين لطلاب السعودية والإمارات والخليج.</p>
+   <ul class="pts">
+    <li>دروس فردية من الصف <b>الخامس إلى الثاني عشر</b></li>
+    <li>المناهج: <b>الأمريكي · السعودي · الإماراتي</b> (ريفيل، عام، متقدم)</li>
+    <li><b>اختبار مجاني في 10 دقائق</b> يحدد مستوى ابنك، وبعده حصة تجريبية</li>
+   </ul>
    <div class="cta"><a class="btn gold" href="#test">ابدأ الاختبار المجاني</a><a class="btn wa" id="wa4" href="https://wa.me/201201639038?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%85%D8%A7%D8%AB." target="_blank" rel="noopener">راسلني على واتساب</a></div>
+   <p class="en" dir="ltr">Online math tutor for the American, Saudi and UAE curricula, grades 5 to 12, in Arabic and English.</p>
   </div>
   <div class="card-h">
    <div class="row"><b>1</b><span>اختبار قصير من 8 أسئلة</span></div>
